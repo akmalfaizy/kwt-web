@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KWT Kartini Berdikari</title>
+    <link rel="stylesheet" href="./public/css/output.css" />
+    <link rel="stylesheet" href="./public/css/input.css" />
+    <link rel="icon" type="image/png" href="/public/img/resize_icon.png" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  </head>
+  <body class="font-sans">
+    <!-- Navbar -->
+    <nav
+      class="fixed top-0 left-0 w-full z-50 bg-green-700/40 backdrop-blur-md shadow-sm"
+    >
+      <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+        <div class="relative flex h-16 items-center justify-between">
+          <!-- Logo -->
+          <div class="flex-shrink-0 flex items-center">
+            <img src="/public/img/logo.png" class="h-8 w-auto" alt="Logo" />
+          </div>
+
+          <!-- Tombol Hamburger (Mobile) -->
+          <div class="absolute inset-y-0 right-0 flex items-center sm:hidden">
+            <button
+              id="mobile-menu-button"
+              type="button"
+              class="inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-green-600/50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+              aria-controls="mobile-menu"
+              aria-expanded="false"
+            >
+              <!-- Icon hamburger -->
+              <svg
+                class="block h-6 w-6"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+              <!-- Icon close -->
+              <svg
+                class="hidden h-6 w-6"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Menu Desktop -->
+          <div class="hidden sm:block">
+            <div class="flex space-x-2">
+              <a
+                href="#beranda"
+                class="rounded-md px-3 py-2 text-sm font-medium text-white hover:bg-green-600/50"
+                >Beranda</a
+              >
+              <a
+                href="#tentang_kami"
+                class="rounded-md px-3 py-2 text-sm font-medium text-white hover:bg-green-600/50"
+                >Tentang Kami</a
+              >
+              <a
+                href="#galeri"
+                class="rounded-md px-3 py-2 text-sm font-medium text-white hover:bg-green-600/50"
+                >Galeri</a
+              >
+              <a
+                href="#kontak"
+                class="rounded-md px-3 py-2 text-sm font-medium text-white hover:bg-green-600/50"
+                >Kontak</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div class="sm:hidden hidden" id="mobile-menu">
+        <div
+          class="space-y-1 px-2 pt-2 pb-3 bg-green-700/40 backdrop-blur-md shadow-md"
+        >
+          <a
+            href="#beranda"
+            class="block rounded-md px-3 py-2 text-base font-medium text-white hover:bg-green-600/50"
+            >Beranda</a
+          >
+          <a
+            href="#tentang_kami"
+            class="block rounded-md px-3 py-2 text-base font-medium text-white hover:bg-green-600/50"
+            >Tentang Kami</a
+          >
+          <a
+            href="#galeri"
+            class="block rounded-md px-3 py-2 text-base font-medium text-white hover:bg-green-600/50"
+            >Galeri</a
+          >
+          <a
+            href="#kontak"
+            class="block rounded-md px-3 py-2 text-base font-medium text-white hover:bg-green-600/50"
+            >Kontak</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Section Beranda -->
+    <section id="beranda" class="relative w-full h-screen overflow-hidden">
+      <!-- Gambar 1 -->
+      <img
+        id="slide1"
+        src="public/img/image_1.png"
+        alt="Vibrant and empowering scene depicting women in Indonesian traditional attire gathered in a festive urban setting with colorful banners, lights, and symbols of growth and independence"
+        class="hero-slide absolute inset-0 w-full h-full object-cover brightness-50 dark:"
+      />
+
+      <!-- Gambar 2 -->
+      <img
+        id="slide2"
+        src="public/img/image_2.png"
+        alt="Inspirational landscape showing self-reliant women pursuing education and careers beneath a bright sky with elements like open books, achievement awards, and city skyscrapers in the background"
+        class="hero-slide absolute inset-0 w-full h-full object-cover brightness-50 dark"
+      />
+
+      <!-- Gambar 3 -->
+      <img
+        id="slide3"
+        src="public/img/image_3.png"
+        alt="Dynamic group of empowered women collaborating in Jakarta, featuring futuristic architecture, tools for teamwork, and motifs of resilience and progress"
+        class="hero-slide absolute inset-0 w-full h-full object-cover brightness-50 dark"
+      />
+
+      <!-- Overlay Teks -->
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black bg-opacity-60 flex flex-col justify-center items-center text-center px-6 sm:px-12 lg:px-24"
+        data-aos="zoom-in"
+      >
+        <h1
+          data-aos="fade-up"
+          data-aos-delay="200"
+          class="text-white text-2xl sm:text-3xl md:text-5xl font-extrabold mb-6 leading-tight"
+        >
+          KWT Kartini Berdikari: Tumbuh, Mandiri, Berdaya
+        </h1>
+        <p
+          data-aos="fade-up"
+          data-aos-delay="400"
+          class="text-white text-lg sm:text-xl md:text-2xl font-semibold max-w-2xl leading-relaxed bg-green-800 bg-opacity-50 rounded-lg p-4 border-l-4 border-green-400"
+        >
+          Diresmikan pada tanggal 18 Agustus 2025
+        </p>
+        <p
+          data-aos="fade-up"
+          data-aos-delay="600"
+          class="text-gray-200 text-lg mt-4 mb-4 italic"
+        >
+          Bersama membangun masa depan yang lebih cerah dan mandiri
+        </p>
+
+        <button
+          data-aos="fade-up"
+          data-aos-delay="400"
+          type="button"
+          class="focus:outline-none text-white bg-green-800 hover:bg-green-700 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800"
+        >
+          <a href="#about">Baca Selengkapnya</a>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section Narasi -->
+    <section id="about" class="pt-16 pb-16 bg-gray-100">
+      <div class="container mx-auto px-6 lg:px-4">
+        <div class="flex flex-wrap -mx-4">
+          <!-- About Me -->
+          <div
+            class="w-full px-4 mb-10 lg:w-1/2"
+            data-aos="fade-right"
+            data-aos-duration="1000"
+          >
+            <h2 class="font-bold text-green-700 text-center text-lg mb-4">
+              Narasi & Slogan
+            </h2>
+            <h4 class="text-xl font-bold text-green-700">🌱 Tumbuh</h4>
+            <p class="mt-2 text-gray-700 text-md text-justify">
+              Melambangkan proses berkembangnya keterampilan, pengetahuan, dan
+              hasil pertanian anggota KWT, seperti tanaman yang tumbuh dari
+              benih hingga panen.
+            </p>
+            <h4 class="text-xl font-bold text-green-700 mt-4">💪 Mandiri</h4>
+            <p class="mt-2 text-gray-700 text-md text-justify">
+              Menggambarkan kemandirian perempuan dalam mengelola lahan,
+              memproduksi pangan, dan memenuhi kebutuhan keluarga tanpa
+              bergantung sepenuhnya pada pihak luar.
+            </p>
+
+            <h4 class="text-xl font-bold text-green-700 mt-4">🌸 Berdaya</h4>
+            <p class="mt-2 text-gray-700 text-md text-justify">
+              Menunjukkan kekuatan dan kemampuan perempuan untuk memberi
+              manfaat, baik bagi keluarga, kelompok, maupun masyarakat luas,
+              melalui kegiatan produktif dan berkelanjutan.
+            </p>
+          </div>
+
+          <!-- Penjelasan -->
+          <div
+            class="w-full px-4 lg:w-1/2"
+            data-aos="fade-left"
+            data-aos-duration="1000"
+          >
+            <h4 class="font-bold text-green-700 text-lg mb-3 text-center">
+              Penjelasan
+            </h4>
+            <p class="text-md text-gray-700 leading-relaxed text-justify mb-2">
+              Kelompok Wanita Tani (KWT) Kartini Berdikari merupakan komunitas
+              perempuan Desa Kumbo, Kecamatan Sedan, Kabupaten Rembang, yang
+              berkomitmen untuk berdaya melalui kegiatan pertanian. Nama Kartini
+              Berdikari dipilih sebagai simbol semangat perempuan desa yang
+              tumbuh, mandiri, dan berdaya dalam mengelola potensi alam sekitar.
+            </p>
+
+            <p class="text-md text-gray-700 leading-relaxed text-justify mb-2">
+              KWT ini secara resmi didirikan dan diresmikan pada tanggal 18
+              Agustus 2025 sebagai wujud nyata upaya pemberdayaan perempuan
+              dalam bidang pertanian dan ketahanan pangan keluarga.
+            </p>
+
+            <p class="text-md text-gray-700 leading-relaxed text-justify">
+              Di lahan sederhana yang kami kelola bersama, berbagai tanaman
+              seperti tomat dan cabai ditanam dengan penuh perhatian. Kami
+              memanfaatkan lahan pekarangan, wadah daur ulang seperti ban bekas
+              dan pot sederhana, serta limbah alam seperti sabut kelapa sebagai
+              pembatas bedengan. Semua ini mencerminkan semangat kami untuk
+              berinovasi, ramah lingkungan, dan berkelanjutan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Tentang Kami -->
+    <section id="tentang_kami" class="pt-16 pb-16 bg-white">
+      <div class="container mx-auto">
+        <!-- Section Heading -->
+        <div class="w-full px-4">
+          <div
+            class="max-w-xl mx-auto text-center mb-12"
+            data-aos="fade-up"
+            data-aos-duration="800"
+          >
+            <h4 class="font-bold text-2xl mb-2 text-green-700">Tentang Kami</h4>
+          </div>
+        </div>
+
+        <!-- Cards -->
+        <div
+          class="w-full px-4 flex flex-col md:flex-row md:space-x-6 space-y-6 md:space-y-0"
+        >
+          <!-- Card 1 -->
+          <div
+            class="bg-white rounded-lg shadow-md p-6 flex-1 hover:shadow-lg transition"
+            data-aos="fade-right"
+            data-aos-duration="900"
+          >
+            <h3 class="font-bold text-xl mb-2 text-center text-green-700">
+              Visi
+            </h3>
+            <p class="text-secondary mb-1 text-center">
+              Mewujudkan kelompok perempuan tani yang mandiri, kreatif, dan
+              berdaya, melalui pertanian berkelanjutan untuk kesejahteraan
+              bersama.
+            </p>
+            <h3 class="font-bold text-xl text-green-700 mb-2 mt-2 text-center">
+              Misi
+            </h3>
+            <ul class="list-disc list-outside mx-6 text-justify">
+              <li>
+                Mengembangkan keterampilan anggota dalam mengelola lahan secara
+                produktif dan ramah lingkungan.
+              </li>
+              <li>
+                Mendorong kemandirian ekonomi perempuan melalui hasil pertanian
+                dan olahan produk lokal.
+              </li>
+              <li>
+                Melestarikan pengetahuan dan kearifan lokal dalam pengelolaan
+                sumber daya alam.
+              </li>
+              <li>
+                Memperkuat solidaritas dan kebersamaan antaranggota demi
+                kemajuan kelompok dan desa.
+              </li>
+              <li>
+                Menjadi pelopor pertanian sehat yang bermanfaat bagi keluarga
+                dan masyarakat.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="bg-white rounded-lg shadow-md p-6 flex-1 hover:shadow-lg transition"
+            data-aos="fade-left"
+            data-aos-duration="900"
+            data-aos-delay="200"
+          >
+            <h3 class="font-bold text-xl text-green-700 mb-2= text-center">
+              Filosofi
+            </h3>
+            <h4 class="font-bold text-md text-dark italic text-green-700">
+              Kartini
+            </h4>
+            <p class="text-secondary mb-1 text-justify">
+              Kartini Berdikari adalah nama yang mengandung makna simbolis dan
+              inspiratif. "Kartini" merujuk pada R.A. Kartini, tokoh emansipasi
+              perempuan Indonesia yang memperjuangkan kesetaraan hak dan akses
+              pendidikan bagi kaum perempuan. Sosok Kartini menjadi simbol
+              kebangkitan perempuan untuk berdaya, berpikir maju, dan mampu
+              mandiri dalam berbagai bidang, termasuk pertanian.
+            </p>
+            <h4 class="font-bold text-md text-dark mt-2 italic text-green-700">
+              Berdikari
+            </h4>
+            <p class="text-secondary mb-1 text-justify">
+              Berdikari" adalah akronim dari berdiri di atas kaki sendiri, yang
+              menekankan pentingnya kemandirian, keberanian, dan kemampuan
+              perempuan dalam membangun kekuatan ekonomi secara kolektif dan
+              berkelanjutan. KWT Kartini Berdikari mencerminkan semangat
+              perempuan desa yang tangguh, mandiri, dan berkontribusi aktif
+              dalam ketahanan pangan serta pembangunan desa.
+            </p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-lg shadow-md p-6 flex-1 hover:shadow-lg transition mt-4 mx-4 my-4 text-center"
+          data-aos="fade-left"
+          data-aos-duration="900"
+          data-aos-delay="200"
+        >
+          <h3 class="font-bold text-xl text-green-700 mb-2">Sejarah</h3>
+          <p class="mb-2">
+            Ketahanan pangan merupakan salah satu pilar penting dalam mewujudkan
+            kesejahteraan masyarakat, terutama di wilayah pedesaan. Desa Kumbo,
+            sebagai desa dengan mayoritas penduduk yang bermata pencaharian di
+            sektor pertanian, memiliki potensi besar untuk mengembangkan
+            kemandirian pangan di tingkat rumah tangga.
+          </p>
+          <p class="mb-2">
+            Namun, potensi tersebut belum sepenuhnya dimanfaatkan secara
+            optimal. Lahan pekarangan rumah dan sumber daya lokal yang tersedia
+            sering kali masih terbengkalai, sehingga sebagian kebutuhan pangan
+            keluarga masih bergantung pada pasokan dari luar desa. Kondisi ini
+            menjadikan masyarakat rentan terhadap fluktuasi harga dan
+            ketersediaan bahan pangan.
+          </p>
+          <p class="mb-2">
+            Melihat tantangan tersebut, mengaktifkan kembali Kelompok Wanita
+            Tani (KWT) Kartini Berdikari menjadi langkah strategis. KWT hadir
+            sebagai wadah bagi perempuan Desa Kumbo untuk berperan aktif dalam
+            mengelola pekarangan rumah, memanfaatkan potensi alam sekitar, dan
+            menghasilkan pangan sehat serta berkelanjutan.
+          </p>
+          <p class="mb-1">
+            KWT Kartini Berdikari resmi didirikan dan diresmikan pada 18 Agustus
+            2025, dengan semangat untuk menjadikan perempuan desa sebagai garda
+            terdepan dalam menjaga ketahanan pangan keluarga sekaligus
+            meningkatkan kesejahteraan masyarakat. Melalui KWT Kartini
+            Berdikari, perempuan desa tidak hanya menanam, tetapi juga
+            menumbuhkan kemandirian, keberdayaan, dan harapan untuk masa depan
+            yang lebih sejahtera.
+          </p>
+        </div>
+      </div>
+
+      <!-- Struktur Organisasi -->
+      <div class="py-10 px-4 bg-green-50">
+        <div class="container mx-auto px-4">
+          <!-- Single wrapper card for entire structure -->
+          <div class="bg-white rounded-2xl shadow-lg p-10">
+            <h1
+              class="text-3xl font-bold text-center text-green-700 mb-12"
+              data-aos="fade-up"
+            >
+              Struktur Organisasi KWT
+            </h1>
+            <!-- Ketua -->
+            <div class="text-center mb-8">
+              <div
+                data-aos="fade-up"
+                data-aos-delay="100"
+                class="inline-block bg-green-100 border-2 border-green-400 rounded-2xl px-10 py-6 min-w-[220px]"
+              >
+                <h3 class="text-xl font-semibold text-green-700 mb-1">Ketua</h3>
+                <p class="text-gray-700 text-lg">Bu Zaidah</p>
+              </div>
+            </div>
+
+            <!-- Sekretaris & Bendahara side by side -->
+            <div class="flex justify-center gap-8 flex-wrap mb-8">
+              <div
+                data-aos="fade-up"
+                data-aos-delay="200"
+                class="bg-green-100 border-2 border-green-300 rounded-2xl px-10 py-6 min-w-[220px] text-center"
+              >
+                <h3 class="text-xl font-semibold text-green-700 mb-1">
+                  Sekretaris
+                </h3>
+                <p class="text-gray-700 text-lg">Bu Sunarsih</p>
+              </div>
+              <div
+                data-aos="fade-up"
+                data-aos-delay="300"
+                class="bg-green-100 border-2 border-green-300 rounded-2xl px-10 py-6 min-w-[220px] text-center"
+              >
+                <h3 class="text-xl font-semibold text-green-700 mb-1">
+                  Bendahara
+                </h3>
+                <p class="text-gray-700 text-lg">Bu Istiqomah</p>
+              </div>
+            </div>
+
+            <!-- Divisi Penanaman, Perawatan, Logistik in 3 columns -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-12">
+              <div
+                data-aos="fade-up"
+                data-aos-delay="400"
+                class="bg-green-50 border-2 border-green-300 rounded-2xl p-6"
+              >
+                <h3 class="text-lg font-bold text-green-700 mb-3 text-center">
+                  Divisi Penanaman
+                </h3>
+                <p class="text-green-800 font-semibold mb-2">
+                  Koordinator: Bu Dasemi
+                </p>
+                <ul class="list-disc list-inside md:list-inside text-gray-700">
+                  <li>Bu Solikah</li>
+                  <li>Mbah Saudah</li>
+                  <li>Bu Hani</li>
+                  <li>Bu Fitri</li>
+                  <li>Bu Ning</li>
+                </ul>
+              </div>
+
+              <div
+                data-aos="fade-up"
+                data-aos-delay="400"
+                class="bg-green-50 border-2 border-green-300 rounded-2xl p-6"
+              >
+                <h3 class="text-lg font-bold text-green-700 mb-3 text-center">
+                  Divisi Perawatan
+                </h3>
+                <p class="text-green-800 font-semibold mb-2">
+                  Koordinator: Bu Wati
+                </p>
+                <ul class="list-disc list-inside md:list-inside text-gray-700">
+                  <li>Bu Safaah</li>
+                  <li>Bu Aminah</li>
+                  <li>Bu Wartini</li>
+                  <li>Bu Tingah</li>
+                  <li>Bu Nikmah</li>
+                </ul>
+              </div>
+
+              <div
+                data-aos="fade-up"
+                data-aos-delay="400"
+                class="bg-green-50 border-2 border-green-300 rounded-2xl p-6"
+              >
+                <h3 class="text-lg font-bold text-green-700 mb-3 text-center">
+                  Divisi Logistik
+                </h3>
+                <p class="text-green-800 font-semibold mb-2">
+                  Koordinator: Bu Marufah
+                </p>
+                <ul class="list-disc list-inside md:list-inside text-gray-700">
+                  <li>Bu Khoiriyah</li>
+                  <li>Bu Umaroh</li>
+                  <li>Bu Saudah</li>
+                  <li>Bu Anis</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Divisi Pengembangan and Dokumentasi side by side, centered -->
+            <div class="flex flex-col sm:flex-row justify-center -mt-4 gap-8">
+              <div
+                data-aos="fade-up"
+                data-aos-delay="400"
+                class="bg-green-50 border-2 border-green-300 rounded-2xl p-6 max-w-sm w-full"
+              >
+                <h3 class="text-lg font-bold text-green-700 mb-4 text-center">
+                  Divisi Pengembangan
+                </h3>
+                <ul class="list-disc list-inside md:list-inside text-gray-700">
+                  <li>Bu Nur Aeni</li>
+                  <li>Bu Warsingah</li>
+                  <li>Bu Yayuk</li>
+                </ul>
+              </div>
+
+              <div
+                data-aos="fade-up"
+                data-aos-delay="400"
+                class="bg-green-50 border-2 border-green-300 rounded-2xl p-6 max-w-sm w-full"
+              >
+                <h3 class="text-lg font-bold text-green-700 mb-4 text-center">
+                  Divisi Dokumentasi
+                </h3>
+                <ul class="list-disc list-inside md:list-inside text-gray-700">
+                  <li>Bu Yuli</li>
+                  <li>Bu Suratmi</li>
+                  <li>Bu Weni</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri -->
+    <section
+      id="galeri"
+      class="bg-gradient-to-b from-white to-green-50 py-10 px-4"
+    >
+      <div class="container mx-auto px-4">
+        <h2
+          class="text-3xl font-bold text-center text-green-700 mb-12"
+          data-aos="fade-up"
+        >
+          Galeri Foto Kebun KWT
+        </h2>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <!-- Gallery Item 1 -->
+          <article
+            data-aos="zoom-in"
+            data-aos-delay="100"
+            class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=80"
+              alt="Foto kebun tomat dengan tanaman tomat merah matang"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6 flex flex-col flex-grow">
+              <h3 class="text-xl font-semibold text-green-700 mb-2">
+                Kebun Tomat
+              </h3>
+              <p class="text-gray-700 line-clamp-3 mb-4" id="desc-1">
+                Kebun tomat kami dipenuhi dengan tanaman tomat merah yang segar
+                dan matang. Setiap tanaman dirawat dengan penuh perhatian untuk
+                menghasilkan buah yang berkualitas tinggi dan sehat. Proses
+                penanaman dan perawatan dilakukan secara organik untuk menjaga
+                kesuburan tanah dan kesehatan tanaman.
+              </p>
+              <button
+                data-target="1"
+                class="read-more-btn mt-auto self-start text-green-600 font-semibold hover:underline focus:outline-none"
+              >
+                Baca selengkapnya
+              </button>
+            </div>
+          </article>
+
+          <!-- Gallery Item 2 -->
+          <article
+            data-aos="zoom-in"
+            data-aos-delay="200"
+            class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=800&q=80"
+              alt="Foto tanaman cabai merah segar di kebun"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6 flex flex-col flex-grow">
+              <h3 class="text-xl font-semibold text-green-700 mb-2">
+                Tanaman Cabai
+              </h3>
+              <p class="text-gray-700 line-clamp-3 mb-4" id="desc-2">
+                Tanaman cabai di kebun kami tumbuh subur dengan buah cabai merah
+                yang pedas dan segar. Kami menggunakan metode perawatan alami
+                dan pengendalian hama yang ramah lingkungan untuk memastikan
+                hasil panen yang optimal dan berkualitas. Cabai ini menjadi
+                salah satu produk unggulan KWT.
+              </p>
+              <button
+                data-target="2"
+                class="read-more-btn mt-auto self-start text-green-600 font-semibold hover:underline focus:outline-none"
+              >
+                Baca selengkapnya
+              </button>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- Modal -->
+      <div
+        id="modal"
+        class="fixed inset-0 hidden items-center justify-center modal-bg z-50 p-8"
+      >
+        <div
+          class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-xl relative p-8"
+        >
+          <button
+            id="modal-close"
+            aria-label="Tutup modal"
+            class="absolute top-2 right-2 text-gray-600 hover:text-gray-900 text-3xl font-bold leading-none"
+          >
+            &times;
+          </button>
+          <img
+            id="modal-img"
+            src=""
+            alt=""
+            class="w-full h-64 object-cover rounded-xl mb-6"
+          />
+          <h3
+            id="modal-title"
+            class="text-2xl font-bold text-green-700 mb-4"
+          ></h3>
+          <p id="modal-desc" class="text-gray-800 whitespace-pre-line"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak Kami -->
+    <section id="kontak" class="bg-gray-100 text-gray-800 pt-12 pb-2">
+      <div class="container mx-auto md:px-4 px-6">
+        <!-- Kontak Kami Section -->
+        <div
+          class="bg-white rounded-2xl shadow-lg p-8 md:p-12 mb-10"
+          data-aos="fade-up"
+        >
+          <h2 class="text-3xl font-bold text-center text-green-700 mb-10">
+            Kontak Kami
+          </h2>
+
+          <!-- Grid untuk alamat, kontak, sosial -->
+          <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left"
+            data-aos="fade-right"
+          >
+            <!-- Alamat -->
+            <div>
+              <h3 class="text-xl font-semibold mb-4">Alamat Sekretariat</h3>
+              <p class="leading-relaxed">
+                KWT Kartini Berdikari<br />
+                Jl. Kartini No. 45, Desa Sukamaju, Kecamatan Sukamakmur,<br />
+                Kabupaten Sukabumi, Jawa Barat, Indonesia
+              </p>
+            </div>
+
+            <!-- Kontak WhatsApp / Email -->
+            <div>
+              <h3 class="text-xl font-semibold mb-4">Kontak</h3>
+              <p
+                class="flex justify-center md:justify-start items-center text-green-700 font-medium"
+              >
+                <a
+                  href="https://wa.me/6281234567890"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex items-center hover:text-green-900"
+                >
+                  <i class="fa-brands fa-whatsapp fa-lg mr-2"></i>
+                  <span>081234567890</span>
+                </a>
+              </p>
+
+              <p
+                class="flex justify-center md:justify-start items-center space-x-1 text-green-700 font-medium mt-3"
+              >
+                <i class="fa-solid fa-envelope fa-lg"></i>
+                <span>kwtberdikari@gmail.com</span>
+              </p>
+            </div>
+
+            <!-- Media Sosial -->
+            <div>
+              <h3 class="text-xl font-semibold mb-4">Media Sosial</h3>
+              <div
+                class="flex justify-center md:justify-start text-green-700 text-2xl space-4"
+              >
+                <a
+                  href="https://instagram.com/kwtkartiniberdikari"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Instagram"
+                  class="hover:text-green-900"
+                >
+                  <i class="fab fa-instagram"></i>
+                </a>
+                <a
+                  href="https://facebook.com/kwtkartiniberdikari"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Facebook"
+                  class="hover:text-green-900"
+                >
+                  <i class="fab fa-facebook mx-4"></i>
+                </a>
+                <a
+                  href="https://tiktok.com/@kwtkartiniberdikari"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="TikTok"
+                  class="hover:text-green-900"
+                >
+                  <i class="fab fa-tiktok"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Google Maps Embed di bawah, full container -->
+          <div
+            class="w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-lg mt-8 mb-4"
+          >
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126915.123456789!2d106.806!3d-6.914744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f1f1f1f1f1f1%3A0x123456789abcdef!2sJl.%20Kartini%20No.%2045%2C%20Sukamaju%2C%20Sukamakmur%2C%20Sukabumi%2C%20Jawa%20Barat!5e0!3m2!1sid!2sid!4v1687000000000!5m2!1sid!2sid"
+              class="w-full h-full"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Peta Lokasi KWT Kartini Berdikari"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+
+    <footer
+      class="bg-gradient-to-r from-green-800 to-green-900 shadow-md m-4 rounded-lg"
+    >
+      <div class="w-full max-w-screen-xl mx-auto pb-2">
+        <div
+          class="sm:flex sm:items-center sm:justify-between text-center sm:text-left"
+        >
+          <img
+            src="/public/img/logo.png"
+            class="h-8 mx-auto sm:mx-0"
+            alt="Berdikari Logo"
+          />
+          <ul
+            class="flex flex-wrap justify-center sm:justify-end items-center mt-4 sm:mt-0 mb-6 text-sm font-medium text-gray-200 sm:mb-0"
+          >
+            <li>
+              <a
+                href="#beranda"
+                class="hover:underline me-4 md:me-6 hover:text-green-400 text-green-700 transition"
+                >Beranda</a
+              >
+            </li>
+            <li>
+              <a
+                href="#tentang_kami"
+                class="hover:underline me-4 md:me-6 hover:text-green-400 text-green-700 transition"
+                >Tentang Kami</a
+              >
+            </li>
+            <li>
+              <a
+                href="#galeri"
+                class="hover:underline me-4 md:me-6 hover:text-green-400 text-green-700 transition"
+                >Galeri</a
+              >
+            </li>
+            <li>
+              <a
+                href="#kontak"
+                class="hover:underline hover:text-green-400 text-green-700 transition"
+                >Kontak</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <hr class="my-4 border-green-700 sm:mx-auto lg:my-4 opacity-40" />
+        <span
+          class="block text-sm text-gray-800 sm:text-center text-center mb-4"
+        >
+          © 2025
+          <a
+            href="https://akmalfaizy.my.id/"
+            class="hover:text-green-400 hover:underline transition"
+            >Akmal Dev</a
+          >. All Rights Reserved.
+        </span>
+      </div>
+    </footer>
+  </body>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script
+    src="https://kit.fontawesome.com/a076d05399.js"
+    crossorigin="anonymous"
+  ></script>
+  <script src="/public/js/script.js"></script>
+</html>

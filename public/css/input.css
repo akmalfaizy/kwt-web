@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+.hero-slide {
+  transition: opacity 1s ease-in-out;
+}
+
+/* Custom CSS for connectors */
+ul {
+  padding-left: 1.25rem; /* list-inside */
+  list-style-type: disc;
+}
+ul li {
+  margin-bottom: 0.25rem;
+}
+
+/* Truncate multiline text to 3 lines */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* Modal background */
+.modal-bg {
+  background-color: rgba(0, 0, 0, 0.6);
+}
